@@ -1,0 +1,108 @@
+# ============================================================
+#  SWING TRADING BOT — CONFIGURATION
+#  Edit all values marked with <YOUR_...> before running
+# ============================================================
+
+# ── Broker: Zerodha Kite ────────────────────────────────────
+zerodha:
+  api_key: "<YOUR_ZERODHA_API_KEY>"
+  api_secret: "<YOUR_ZERODHA_API_SECRET>"
+  access_token: ""          # Auto-filled after login; or paste manually
+  redirect_url: "http://127.0.0.1:5000/callback"
+
+# ── US Market (Alpaca — paper or live) ──────────────────────
+# Sign up free at alpaca.markets for US stocks
+alpaca:
+  api_key: "<YOUR_ALPACA_API_KEY>"
+  secret_key: "<YOUR_ALPACA_SECRET_KEY>"
+  base_url: "https://paper-api.alpaca.markets"   # Change to https://api.alpaca.markets for live
+
+# ── Telegram Alerts ─────────────────────────────────────────
+telegram:
+  bot_token: "<YOUR_TELEGRAM_BOT_TOKEN>"         # From @BotFather
+  chat_id: "<YOUR_TELEGRAM_CHAT_ID>"             # Your personal chat ID
+
+# ── Email Alerts ────────────────────────────────────────────
+email:
+  enabled: false
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587
+  sender: "<YOUR_EMAIL>"
+  password: "<YOUR_APP_PASSWORD>"                # Gmail App Password
+  recipient: "<YOUR_EMAIL>"
+
+# ── Trading Universe ─────────────────────────────────────────
+# Indian stocks (NSE symbols), US stocks (ticker symbols)
+watchlist:
+  india:
+    - "RELIANCE"
+    - "TCS"
+    - "INFY"
+    - "HDFCBANK"
+    - "ICICIBANK"
+    - "TATAMOTORS"
+    - "WIPRO"
+    - "ADANIENT"
+  us:
+    - "AAPL"
+    - "MSFT"
+    - "GOOGL"
+    - "TSLA"
+    - "NVDA"
+    - "AMZN"
+
+# ── Risk & Position Sizing ───────────────────────────────────
+risk:
+  capital_per_trade_inr: 20000      # Max INR per Indian trade
+  capital_per_trade_usd: 300        # Max USD per US trade
+  max_open_positions: 10            # Max simultaneous positions
+  max_positions_per_stock: 1        # No doubling up (set 2 to allow avg down)
+  loss_alert_threshold_pct: -5.0    # Alert when position down >5%
+  profit_target_pct: 15.0           # Target profit % to auto-sell
+  trailing_stop_pct: 7.0            # Trailing stop after target hit
+  min_holding_days: 1               # Don't sell within 1 day of buy
+
+# ── Strategy Settings ────────────────────────────────────────
+strategy:
+  name: "combined"                  # Options: ema_cross, rsi_macd, breakout, combined
+  timeframe: "day"                  # day | week (for signal generation)
+
+  ema:
+    fast: 20
+    slow: 50
+    signal_ema: 9
+
+  rsi:
+    period: 14
+    oversold: 35                    # Buy signal below this
+    overbought: 65                  # Sell signal above this
+
+  macd:
+    fast: 12
+    slow: 26
+    signal: 9
+
+  breakout:
+    lookback_days: 20               # 20-day high/low breakout
+    volume_multiplier: 1.5          # Volume must be 1.5x average
+
+# ── Scheduler ────────────────────────────────────────────────
+scheduler:
+  india_scan_time: "09:20"          # IST — after market open (9:15)
+  india_exit_check: "15:00"         # IST — before close (3:30)
+  us_scan_time: "09:45"            # EST — after US market open
+  us_exit_check: "15:30"           # EST — before US close
+  weekend_skip: true
+
+# ── Dashboard ────────────────────────────────────────────────
+dashboard:
+  host: "0.0.0.0"
+  port: 8080
+  secret_key: "change-this-to-random-string"
+
+# ── Logging ──────────────────────────────────────────────────
+logging:
+  level: "INFO"                     # DEBUG | INFO | WARNING | ERROR
+  file: "logs/bot.log"
+  max_mb: 10
+  backups: 5
